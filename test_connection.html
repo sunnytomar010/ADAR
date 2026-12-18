@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAR Connection Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .log { background: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e8; color: #2e7d32; }
+        .info { background: #e3f2fd; color: #1565c0; }
+    </style>
+</head>
+<body>
+    <h1>ADAR SDK Connection Test</h1>
+    <div id="logs"></div>
+
+    <script src="http://localhost:5000/adar-client.js"></script>
+    <script>
+        const logs = document.getElementById('logs');
+        
+        function addLog(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `log ${type}`;
+            div.innerHTML = `<strong>${new Date().toLocaleTimeString()}</strong>: ${message}`;
+            logs.appendChild(div);
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+
+        // Override console to capture ADAR logs
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            if (args[0] && args[0].includes && args[0].includes('[ADAR]')) {
+                addLog(args.join(' '), 'info');
+            }
+        };
+
+        const originalWarn = console.warn;
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            if (args[0] && args[0].includes && args[0].includes('[ADAR]')) {
+                addLog(args.join(' '), 'error');
+            }
+        };
+
+        const originalError = console.error;
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            if (args[0] && args[0].includes && args[0].includes('[ADAR]')) {
+                addLog(args.join(' '), 'error');
+            }
+        };
+
+        // Test 1: Check if script loaded
+        if (typeof ADAR !== 'undefined') {
+            addLog('✅ ADAR SDK loaded successfully', 'success');
+        } else {
+            addLog('❌ ADAR SDK failed to load', 'error');
+            return;
+        }
+
+        // Test 2: Initialize SDK
+        try {
+            ADAR.init({
+                apiKey: "TEST_API_KEY",
+                endpoint: "http://localhost:5000/api/track",
+                debug: true
+            });
+            addLog('✅ ADAR.init() called successfully', 'success');
+        } catch (error) {
+            addLog(`❌ ADAR.init() failed: ${error.message}`, 'error');
+            return;
+        }
+
+        // Test 3: Check if initialized
+        if (ADAR.initialized) {
+            addLog('✅ ADAR SDK is initialized', 'success');
+        } else {
+            addLog('❌ ADAR SDK not initialized', 'error');
+            return;
+        }
+
+        // Test 4: Trigger some events
+        setTimeout(() => {
+            addLog('🔄 Triggering test events...', 'info');
+            
+            // Test fetch event
+            fetch('https://jsonplaceholder.typicode.com/posts/1')
+                .then(response => response.json())
+                .then(data => {
+                    addLog('✅ Fetch request completed', 'success');
+                })
+                .catch(error => {
+                    addLog(`❌ Fetch request failed: ${error.message}`, 'error');
+                });
+
+            // Test XHR event
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'https://jsonplaceholder.typicode.com/posts/2');
+            xhr.onload = function() {
+                addLog('✅ XHR request completed', 'success');
+            };
+            xhr.onerror = function() {
+                addLog('❌ XHR request failed', 'error');
+            };
+            xhr.send();
+
+            // Test form submission
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/test';
+            const input = document.createElement('input');
+            input.name = 'test';
+            input.value = '<script>alert("xss")</script>';
+            form.appendChild(input);
+            document.body.appendChild(form);
+            
+            setTimeout(() => {
+                form.submit();
+                addLog('🔄 Form submission triggered', 'info');
+            }, 1000);
+
+        }, 2000);
+
+        // Test 5: Monitor network requests
+        const originalFetch = window.fetch;
+        window.fetch = function(...args) {
+            addLog(`🌐 Fetch request: ${args[0]}`, 'info');
+            return originalFetch.apply(this, args).catch(error => {
+                addLog(`❌ Fetch error: ${error.message}`, 'error');
+                throw error;
+            });
+        };
+
+        // Test 6: Check event queue
+        setInterval(() => {
+            if (ADAR.eventQueue && ADAR.eventQueue.length > 0) {
+                addLog(`📊 Event queue size: ${ADAR.eventQueue.length}`, 'info');
+            }
+        }, 5000);
+
+        // Test 7: Manual event tracking
+        setTimeout(() => {
+            addLog('🔄 Testing manual event tracking...', 'info');
+            ADAR.trackEvent('test_event', {
+                message: 'Manual test event',
+                timestamp: Date.now()
+            });
+        }, 3000);
+    </script>
+</body>
+</html>

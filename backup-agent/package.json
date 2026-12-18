@@ -1,0 +1,50 @@
+{
+  "name": "adar-backup-agent",
+  "version": "1.0.0",
+  "description": "Production-ready Backup & Restore Microservice for ADAR system",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest",
+    "lint": "eslint src/",
+    "logs": "tail -f logs/app.log"
+  },
+  "keywords": [
+    "backup",
+    "restore",
+    "microservice",
+    "adar",
+    "nodejs"
+  ],
+  "author": "ADAR Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "fs-extra": "^11.1.1",
+    "archiver": "^6.0.1",
+    "unzipper": "^0.10.14",
+    "axios": "^1.6.2",
+    "node-cron": "^3.0.3",
+    "uuid": "^9.0.1",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "compression": "^1.7.4",
+    "express-rate-limit": "^7.1.5",
+    "winston": "^3.11.0",
+    "winston-daily-rotate-file": "^4.7.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "jest": "^29.7.0",
+    "eslint": "^8.55.0",
+    "supertest": "^6.3.3"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "bin": {
+    "adar-backup-agent": "src/index.js"
+  }
+}

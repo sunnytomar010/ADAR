@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAR SDK Infinite Loop Fix Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        .status { padding: 15px; margin: 10px 0; border-radius: 5px; font-weight: bold; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        .warning { background: #fff3cd; color: #856404; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; }
+        .log { background: #f8f9fa; padding: 10px; margin: 10px 0; border-radius: 5px; font-family: monospace; font-size: 12px; max-height: 300px; overflow-y: auto; }
+        .counter { font-size: 24px; font-weight: bold; text-align: center; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 ADAR SDK Infinite Loop Fix Test</h1>
+        
+        <div id="status" class="status info">🔄 Testing SDK...</div>
+        
+        <div class="counter">
+            <div>Network Requests Count</div>
+            <div id="counter">0</div>
+        </div>
+
+        <div>
+            <button onclick="testNormalRequest()">Test Normal Request</button>
+            <button onclick="testSDKRequest()">Test SDK Request (Should be Ignored)</button>
+            <button onclick="clearLogs()">Clear Logs</button>
+        </div>
+
+        <div class="log" id="logs">
+            <div>📊 Test logs will appear here...</div>
+        </div>
+    </div>
+
+    <script src="http://localhost:5000/adar-client.js"></script>
+    <script>
+        let requestCount = 0;
+        const logs = document.getElementById('logs');
+        const counter = document.getElementById('counter');
+        const status = document.getElementById('status');
+
+        function log(message, type = 'info') {
+            const time = new Date().toLocaleTimeString();
+            const div = document.createElement('div');
+            div.innerHTML = `[${time}] ${message}`;
+            div.style.color = type === 'error' ? '#721c24' : type === 'success' ? '#155724' : '#0c5460';
+            logs.appendChild(div);
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        function updateStatus(message, type = 'info') {
+            status.innerHTML = message;
+            status.className = `status ${type}`;
+        }
+
+        // Override fetch to count all requests
+        const originalFetch = window.fetch;
+        window.fetch = function(...args) {
+            requestCount++;
+            counter.textContent = requestCount;
+            
+            const url = args[0].toString();
+            if (url.includes('/api/track')) {
+                log(`📤 SDK Request: ${url}`, 'success');
+            } else {
+                log(`🌐 Normal Request: ${url}`, 'info');
+            }
+            
+            return originalFetch.apply(this, args).catch(error => {
+                log(`❌ Request Failed: ${error.message}`, 'error');
+                throw error;
+            });
+        };
+
+        // Initialize SDK
+        ADAR.init({
+            apiKey: "adar_c17c405492bdb5f6e6afb37202efb500d06babb79d008afb",
+            endpoint: "http://localhost:5000/api/track",
+            debug: true
+        });
+
+        function testNormalRequest() {
+            log('🧪 Testing normal fetch request...', 'info');
+            fetch('https://jsonplaceholder.typicode.com/posts/1')
+                .then(response => response.json())
+                .then(data => {
+                    log(`✅ Normal request completed: ${data.title}`, 'success');
+                })
+                .catch(error => {
+                    log(`❌ Normal request failed: ${error.message}`, 'error');
+                });
+        }
+
+        function testSDKRequest() {
+            log('🧪 Testing SDK internal request...', 'info');
+            
+            // This should be ignored by the SDK interceptor
+            fetch('http://localhost:5000/api/track', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-API-Key': 'adar_c17c405492bdb5f6e6afb37202efb500d06babb79d008afb'
+                },
+                body: JSON.stringify({
+                    event: 'batch_events',
+                    payload: {
+                        events: [{event: 'test', payload: {data: 'test'}}],
+                        batchId: 'manual_test'
+                    }
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                log(`✅ SDK request completed: ${data.message}`, 'success');
+            })
+            .catch(error => {
+                log(`❌ SDK request failed: ${error.message}`, 'error');
+            });
+        }
+
+        function clearLogs() {
+            logs.innerHTML = '<div>📊 Test logs will appear here...</div>';
+            requestCount = 0;
+            counter.textContent = '0';
+        }
+
+        // Test automatic event tracking
+        setTimeout(() => {
+            log('🚀 Testing automatic event tracking...', 'info');
+            ADAR.trackEvent('manual_test', {
+                message: 'Testing SDK after fix',
+                timestamp: Date.now()
+            });
+        }, 2000);
+
+        // Check if infinite loop is prevented
+        setTimeout(() => {
+            if (requestCount < 10) {
+                updateStatus('✅ SUCCESS: No infinite loop detected!', 'success');
+                log('🎉 Infinite loop fix is working correctly!', 'success');
+            } else {
+                updateStatus('❌ FAILED: Infinite loop detected!', 'error');
+                log('⚠️ Request count is too high, infinite loop may still exist', 'error');
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

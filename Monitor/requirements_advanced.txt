@@ -1,0 +1,19 @@
+# Advanced Detection Dependencies
+# Add these to your existing requirements.txt
+
+# File system monitoring
+watchdog==2.1.9
+
+# Machine learning (if not already installed)
+scikit-learn==1.3.0
+
+# Enhanced data processing
+numpy>=1.21.0
+
+# Performance monitoring
+psutil==5.9.5
+
+# Security libraries (cryptography for advanced operations)
+cryptography==41.0.4
+
+# Note: hashlib2 is not needed - Python's built-in hashlib module is used instead

@@ -1,0 +1,312 @@
+{
+  "manifestId": "59ba9813-f3fc-434b-a84f-e34e4f3f2185",
+  "projectId": "69fa4355b6531107ef2243e7",
+  "userId": "69e8b9c1fb5fcaf6478dd449",
+  "backupId": "edc530ff19299a4e",
+  "createdAt": "2026-05-05T19:28:01.082Z",
+  "timestamp": 1778009281082,
+  "files": [
+    {
+      "path": "README.md",
+      "hash": "16e0b7ab55557f5edc9d06d69f474aefadfb29e56247407fe0eeaeec17866728",
+      "size": 7640,
+      "modifiedTime": "2026-03-23T08:35:58.351Z"
+    },
+    {
+      "path": "backend/README.md",
+      "hash": "83a9b5c222e5bbfcd153034515dd160d2835d7b733d98cfe38d2d25b60a65673",
+      "size": 9589,
+      "modifiedTime": "2026-03-23T08:36:27.587Z"
+    },
+    {
+      "path": "backend/config/database.js",
+      "hash": "6b5922fafd7a3fdc8f7c834f66eba971ff4898e4d640524b009ee09869dca980",
+      "size": 565,
+      "modifiedTime": "2026-03-23T08:34:20.167Z"
+    },
+    {
+      "path": "backend/database/schema.sql",
+      "hash": "79bfd03ad8fab3e13d95eff8623e33b65972d17bf96426f0846e1a5e97d8a847",
+      "size": 3896,
+      "modifiedTime": "2026-03-23T08:34:50.076Z"
+    },
+    {
+      "path": "backend/middleware/auth.js",
+      "hash": "28a00a0b652f01239df0631aac24a59d32b865b5a6bbd9d1b1f2f9b49d224e94",
+      "size": 923,
+      "modifiedTime": "2026-03-23T08:34:54.212Z"
+    },
+    {
+      "path": "backend/middleware/upload.js",
+      "hash": "3cccd838f4859ccff23382d42eaccceae6546d6bf16bafa6f0528cc333f4d9ac",
+      "size": 1323,
+      "modifiedTime": "2026-03-23T08:34:58.917Z"
+    },
+    {
+      "path": "backend/models/Bill.js",
+      "hash": "ad8b12d480ec332c82142fccf2281eb274768c461e1c78dda0212e2048d95763",
+      "size": 2611,
+      "modifiedTime": "2026-03-23T08:34:41.819Z"
+    },
+    {
+      "path": "backend/models/Invoice.js",
+      "hash": "c97c691865375e456e9fe8e5e4fc5af35292a6bc6a78d0630b05930267a25b49",
+      "size": 6226,
+      "modifiedTime": "2026-03-23T08:34:35.483Z"
+    },
+    {
+      "path": "backend/models/User.js",
+      "hash": "61dfb0f5fb3801903522dc7334338b8334bfc5ed0c8847e3a5e944b56bb7392a",
+      "size": 1254,
+      "modifiedTime": "2026-03-23T08:34:25.513Z"
+    },
+    {
+      "path": "backend/package-lock.json",
+      "hash": "769fe5ad4fd56f76ebc45338b908668f9b38875221d4af6c27e48270c9ac90b4",
+      "size": 229216,
+      "modifiedTime": "2026-03-23T08:40:39.526Z"
+    },
+    {
+      "path": "backend/package.json",
+      "hash": "af3f482953719069bba11d146862465c435b5db721e3b809ae9e165968fc260e",
+      "size": 824,
+      "modifiedTime": "2026-03-23T08:34:01.397Z"
+    },
+    {
+      "path": "backend/routes/auth.js",
+      "hash": "59b4581cea5f9e7ef4b7c803177e8aa8fa1a58b3a7564cc148966dd85c8f6e13",
+      "size": 3873,
+      "modifiedTime": "2026-03-23T08:35:08.069Z"
+    },
+    {
+      "path": "backend/routes/bills.js",
+      "hash": "5fe958073da4e0a3a745dbac59eeed1f081bff2bf4bc3e70a2dd34dcc93fea70",
+      "size": 5398,
+      "modifiedTime": "2026-03-23T08:35:37.827Z"
+    },
+    {
+      "path": "backend/routes/invoices.js",
+      "hash": "93ccfec496d2bcc54d1a18c3c169c0e330261440f19f7f4b5f44d208b02e6779",
+      "size": 8595,
+      "modifiedTime": "2026-03-23T08:35:24.962Z"
+    },
+    {
+      "path": "backend/server.js",
+      "hash": "db2f6e9189d53513ca2316e226744cc8206a4ff112600f277062783a0f0e2f55",
+      "size": 1932,
+      "modifiedTime": "2026-03-23T08:34:14.799Z"
+    },
+    {
+      "path": "frontend/README.md",
+      "hash": "bdfa0cdd4fc583a9deee167efe92cd2d278d8acd8ac95304f9c5e1032b6b7671",
+      "size": 5229,
+      "modifiedTime": "2026-03-23T08:36:12.303Z"
+    },
+    {
+      "path": "frontend/eslint.config.js",
+      "hash": "da0cbf3213f2994741024e2aa5165d017e0345f389dcd2f8a0db97fee7289d1b",
+      "size": 758,
+      "modifiedTime": "2026-03-23T08:20:50.149Z"
+    },
+    {
+      "path": "frontend/index.html",
+      "hash": "67b571f16b69fd5e27feab5053d062dfae38e97ddb820f26881f05374582d2d7",
+      "size": 360,
+      "modifiedTime": "2026-03-23T08:26:24.300Z"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "hash": "8d2c07344423c53c58eec9069e9850b0ca89785361ec37f0b4daca083b253c3b",
+      "size": 132987,
+      "modifiedTime": "2026-03-23T08:39:36.928Z"
+    },
+    {
+      "path": "frontend/package.json",
+      "hash": "3f4164401ca90fc2ce4b24ac9e027d5c2e35e334872f8367ed94028586a3c4ec",
+      "size": 874,
+      "modifiedTime": "2026-03-23T08:31:06.763Z"
+    },
+    {
+      "path": "frontend/postcss.config.js",
+      "hash": "190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27",
+      "size": 80,
+      "modifiedTime": "2026-03-23T08:29:32.710Z"
+    },
+    {
+      "path": "frontend/public/favicon.svg",
+      "hash": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+      "size": 9522,
+      "modifiedTime": "2026-03-23T08:20:50.409Z"
+    },
+    {
+      "path": "frontend/public/icons.svg",
+      "hash": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+      "size": 5031,
+      "modifiedTime": "2026-03-23T08:20:50.452Z"
+    },
+    {
+      "path": "frontend/src/App.css",
+      "hash": "10fa269c87304635f2a82dfb15d4dc265a6d54439ba6cab8625c051286f9f0da",
+      "size": 2953,
+      "modifiedTime": "2026-03-23T08:30:10.651Z"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "hash": "732cdcef2bfe33833b070cb5280e50130d4e04c3847e19efc92722187ebb292d",
+      "size": 1327,
+      "modifiedTime": "2026-03-23T08:31:21.771Z"
+    },
+    {
+      "path": "frontend/src/assets/hero.png",
+      "hash": "72a860570eddf1dd9988f26c7106c67be286bc9f2fd3303c465ce87edb1ae6cd",
+      "size": 44919,
+      "modifiedTime": "2026-03-23T08:20:50.316Z"
+    },
+    {
+      "path": "frontend/src/assets/react.svg",
+      "hash": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+      "size": 4126,
+      "modifiedTime": "2026-03-23T08:20:50.499Z"
+    },
+    {
+      "path": "frontend/src/assets/vite.svg",
+      "hash": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+      "size": 8709,
+      "modifiedTime": "2026-03-23T08:20:50.529Z"
+    },
+    {
+      "path": "frontend/src/components/PrivateRoute.jsx",
+      "hash": "4f053d552a486123facb510de882fde7523b8cc5f253e5d0240e73ce12a98454",
+      "size": 484,
+      "modifiedTime": "2026-03-23T08:31:41.767Z"
+    },
+    {
+      "path": "frontend/src/context/AuthContext.jsx",
+      "hash": "c8a6af5f90c71050f00981320ae87d75dc3d13a9480d297ab6c2c7ccaa8bae78",
+      "size": 1716,
+      "modifiedTime": "2026-03-23T08:31:26.436Z"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "hash": "fda85fffe7f006d822fb9ab4e774b9e2b8fadffa73a3806b038dc0b8456cbbeb",
+      "size": 2169,
+      "modifiedTime": "2026-03-23T08:20:50.116Z"
+    },
+    {
+      "path": "frontend/src/layouts/Layout.jsx",
+      "hash": "a9ee9cc33c894125ac2e4a43580a7173cd5eafbe5ab89f6a292bb819c5d094b8",
+      "size": 4373,
+      "modifiedTime": "2026-03-23T08:32:09.430Z"
+    },
+    {
+      "path": "frontend/src/main.jsx",
+      "hash": "11ff98dce374bb0f17216acd6c5c206265bf54b7292c15de8419e80f29804c5f",
+      "size": 402,
+      "modifiedTime": "2026-03-23T08:31:12.563Z"
+    },
+    {
+      "path": "frontend/src/pages/BillUpload.jsx",
+      "hash": "875c222e9b610ec71c4f3676adfd3d0178dfa8988d595a15d563fdcddb163935",
+      "size": 12099,
+      "modifiedTime": "2026-03-23T08:33:27.101Z"
+    },
+    {
+      "path": "frontend/src/pages/CreateInvoice.jsx",
+      "hash": "950c0abeb011606384a8e4bdfe04f4d467d19937756c60ae5f164e0af7428e4b",
+      "size": 10265,
+      "modifiedTime": "2026-03-23T08:32:47.789Z"
+    },
+    {
+      "path": "frontend/src/pages/Dashboard.jsx",
+      "hash": "ce3f46b6a8b52137a2ff9d1d9d34821b497ee1530ced0f5a143f671b9e5f0345",
+      "size": 8753,
+      "modifiedTime": "2026-03-23T08:32:32.199Z"
+    },
+    {
+      "path": "frontend/src/pages/InvoiceDetail.jsx",
+      "hash": "a8dbf3610048c4001b7d0f76681d350f224917d5ea463f6c80d15e160ad84a3e",
+      "size": 9083,
+      "modifiedTime": "2026-03-23T08:33:12.622Z"
+    },
+    {
+      "path": "frontend/src/pages/InvoiceList.jsx",
+      "hash": "1e747e94477787dc4d648206877f94307bfe90afc8540c6cba2ee80ebf1f0f9e",
+      "size": 9800,
+      "modifiedTime": "2026-03-23T08:32:59.774Z"
+    },
+    {
+      "path": "frontend/src/pages/Login.jsx",
+      "hash": "6d1040b53ad868fec6bd0e1742bc42ea394013b5dcccdcd6e3637e73114bdbab",
+      "size": 4979,
+      "modifiedTime": "2026-03-23T08:31:51.964Z"
+    },
+    {
+      "path": "frontend/src/pages/Settings.jsx",
+      "hash": "877fd6a5636c65d46dcd2531ad22e958e8798badf807a4664ce14a7b78d6b664",
+      "size": 18429,
+      "modifiedTime": "2026-03-23T08:33:53.449Z"
+    },
+    {
+      "path": "frontend/src/pages/Signup.jsx",
+      "hash": "1bd0c63803fc799c848b989e76456460c5c86b1ed1ebf5436b77ead95abcfc60",
+      "size": 7356,
+      "modifiedTime": "2026-03-23T08:32:02.092Z"
+    },
+    {
+      "path": "frontend/src/services/authService.js",
+      "hash": "86eae86cfea7791b6cb89dc264cfa67067eaf282f8e7a2a1e5fc6b5273d6fc2d",
+      "size": 784,
+      "modifiedTime": "2026-03-23T08:31:30.413Z"
+    },
+    {
+      "path": "frontend/src/services/billService.js",
+      "hash": "2e9d91b3b2338fa8a58ff0612b31f6c09575496d06da730b2095a9271e376033",
+      "size": 647,
+      "modifiedTime": "2026-03-23T08:31:38.233Z"
+    },
+    {
+      "path": "frontend/src/services/invoiceService.js",
+      "hash": "4bed5cae62b2ba09970aa3610d81b2a6215a3498ee20e88433cc2b2fd19c9cf8",
+      "size": 759,
+      "modifiedTime": "2026-03-23T08:31:34.438Z"
+    },
+    {
+      "path": "frontend/tailwind.config.js",
+      "hash": "5b778360021d0958f53d42b7a9c36def0a0989e7c5cc6f47c87fcd7dcb7064eb",
+      "size": 183,
+      "modifiedTime": "2026-03-23T08:29:51.524Z"
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "hash": "4d36db3522a7b2dd10e0936e1004373c7ee65f10f7cd7920cd76410459c15a45",
+      "size": 161,
+      "modifiedTime": "2026-03-23T08:20:50.173Z"
+    },
+    {
+      "path": "quick-start.bat",
+      "hash": "807eea2f39daa98bf68a61c801e7b43b0b5bf4fc7d5792693aa84866e00f6572",
+      "size": 3563,
+      "modifiedTime": "2026-03-23T08:36:46.416Z"
+    },
+    {
+      "path": "quick-start.sh",
+      "hash": "b7401c855d7a213b4ad23d6ed433d6152a715e5d3e1ae06bb9500bf8cc759a4b",
+      "size": 3681,
+      "modifiedTime": "2026-03-23T08:36:35.873Z"
+    }
+  ],
+  "backup": {
+    "path": "D:\\WorkSpace\\ADAR\\backup-agent\\backups\\69fa4355b6531107ef2243e7\\edc530ff19299a4e.zip",
+    "size": 195646,
+    "sizeMB": 0.19,
+    "compressionRatio": 67,
+    "totalFiles": 48
+  },
+  "version": "1.0.0",
+  "agentVersion": "1.0.0",
+  "stats": {
+    "totalFiles": 48,
+    "totalSize": 600426,
+    "totalSizeMB": 0.57
+  }
+}

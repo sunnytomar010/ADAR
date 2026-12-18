@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAR SDK Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        input, button, textarea {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .log {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ ADAR SDK Test Page</h1>
+        
+        <div class="warning">
+            <strong>⚠️ Important:</strong> This page tests the ADAR Security SDK. 
+            Make sure you have a valid API key and the ADAR backend is running.
+        </div>
+
+        <div class="success" id="init-status">
+            <strong>✅ SDK Status:</strong> <span id="status-text">Initializing...</span>
+        </div>
+
+        <div class="test-section">
+            <h3>🔑 API Key Configuration</h3>
+            <input type="text" id="api-key" placeholder="Enter your ADAR API key" style="width: 300px;">
+            <button onclick="initializeSDK()">Initialize SDK</button>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Normal Form Test</h3>
+            <form id="normal-form" onsubmit="return false;">
+                <input type="text" name="username" placeholder="Username" style="width: 200px;"><br>
+                <input type="password" name="password" placeholder="Password" style="width: 200px;"><br>
+                <button type="submit">Submit Normal Form</button>
+            </form>
+        </div>
+
+        <div class="test-section">
+            <h3>🚨 SQL Injection Test</h3>
+            <form id="sql-form" onsubmit="return false;">
+                <input type="text" name="username" placeholder="Try: admin'; DROP TABLE users; --" style="width: 300px;"><br>
+                <button type="submit">Test SQL Injection</button>
+            </form>
+            <div class="warning">
+                This should trigger a SQL_INJECTION threat detection
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🚨 XSS Test</h3>
+            <form id="xss-form" onsubmit="return false;">
+                <input type="text" name="comment" placeholder="Try: &lt;script&gt;alert('XSS')&lt;/script&gt;" style="width: 300px;"><br>
+                <button type="submit">Test XSS</button>
+            </form>
+            <div class="warning">
+                This should trigger an XSS threat detection
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🚨 Command Injection Test</h3>
+            <form id="cmd-form" onsubmit="return false;">
+                <input type="text" name="filename" placeholder="Try: test.txt; rm -rf /" style="width: 300px;"><br>
+                <button type="submit">Test Command Injection</button>
+            </form>
+            <div class="warning">
+                This should trigger a COMMAND_INJECTION threat detection
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🌐 Network Test</h3>
+            <button onclick="testFetch()">Test Fetch Request</button>
+            <button onclick="testXHR()">Test XHR Request</button>
+        </div>
+
+        <div class="test-section">
+            <h3>📊 Event Log</h3>
+            <div id="event-log" class="log">SDK events will appear here...</div>
+            <button onclick="clearLog()">Clear Log</button>
+        </div>
+
+        <div class="test-section">
+            <h3>📋 Instructions</h3>
+            <ol>
+                <li>Enter your ADAR API key and click "Initialize SDK"</li>
+                <li>Open browser developer tools to see debug messages</li>
+                <li>Test different attack patterns to see threat detection</li>
+                <li>Check your ADAR dashboard for detected threats</li>
+                <li>Monitor the Event Log for real-time SDK activity</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Load ADAR SDK -->
+    <script src="http://localhost:5000/adar-client.js"></script>
+    
+    <script>
+        let eventLog = [];
+        
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${message}`;
+            eventLog.push(logEntry);
+            
+            // Keep only last 50 entries
+            if (eventLog.length > 50) {
+                eventLog.shift();
+            }
+            
+            document.getElementById('event-log').textContent = eventLog.join('\n');
+            console.log(logEntry);
+        }
+
+        function initializeSDK() {
+            const apiKey = document.getElementById('api-key').value;
+            
+            if (!apiKey) {
+                alert('Please enter an API key');
+                return;
+            }
+
+            try {
+                // Initialize ADAR SDK
+                ADAR.init({
+                    apiKey: apiKey,
+                    endpoint: 'http://localhost:5000/api/track',
+                    debug: true,
+                    batchSize: 3,
+                    batchTimeout: 2000
+                });
+
+                document.getElementById('status-text').textContent = 'Initialized Successfully';
+                document.getElementById('init-status').className = 'success';
+                log('ADAR SDK initialized with API key: ' + apiKey.substring(0, 10) + '...');
+                
+            } catch (error) {
+                document.getElementById('status-text').textContent = 'Initialization Failed';
+                document.getElementById('init-status').className = 'warning';
+                log('SDK initialization failed: ' + error.message);
+            }
+        }
+
+        function testFetch() {
+            log('Testing fetch request...');
+            fetch('https://jsonplaceholder.typicode.com/posts/1')
+                .then(response => response.json())
+                .then(data => log('Fetch request completed'))
+                .catch(error => log('Fetch request failed: ' + error.message));
+        }
+
+        function testXHR() {
+            log('Testing XHR request...');
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'https://jsonplaceholder.typicode.com/posts/1');
+            xhr.onload = function() {
+                log('XHR request completed');
+            };
+            xhr.onerror = function() {
+                log('XHR request failed');
+            };
+            xhr.send();
+        }
+
+        function clearLog() {
+            eventLog = [];
+            document.getElementById('event-log').textContent = 'Log cleared...';
+        }
+
+        // Override console.log to capture SDK debug messages
+        const originalLog = console.log;
+        console.log = function(...args) {
+            if (args[0] && args[0].includes && args[0].includes('[ADAR]')) {
+                log('SDK: ' + args.slice(1).join(' '));
+            }
+            originalLog.apply(console, args);
+        };
+
+        // Initialize page
+        log('Test page loaded. Waiting for SDK initialization...');
+        
+        // Auto-initialize if API key is in URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const apiKey = urlParams.get('apiKey');
+        if (apiKey) {
+            document.getElementById('api-key').value = apiKey;
+            initializeSDK();
+        }
+    </script>
+</body>
+</html>

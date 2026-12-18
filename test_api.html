@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAR API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        pre { background: #f8f9fa; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>ADAR Backend Connection Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Backend Health Check</h2>
+        <button onclick="testHealth()">Test Health Endpoint</button>
+        <div id="health-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. ADAR SDK Loading</h2>
+        <button onclick="testSDKLoading()">Test SDK Loading</button>
+        <div id="sdk-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. API Key Test</h2>
+        <input type="text" id="api-key" value="adar_c17c405492bdb5f6e6afb37202efb500d06babb79d008afb" placeholder="Enter API Key" style="width: 400px; padding: 5px;">
+        <button onclick="testAPIKey()">Test API Key</button>
+        <div id="api-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Event Tracking Test</h2>
+        <button onclick="testEventTracking()">Send Test Event</button>
+        <div id="event-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>5. Network Monitor</h2>
+        <div id="network-log"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000';
+        
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+
+        function logNetwork(message) {
+            const log = document.getElementById('network-log');
+            const time = new Date().toLocaleTimeString();
+            log.innerHTML += `<div class="result info">[${time}] ${message}</div>`;
+        }
+
+        // Test 1: Health Check
+        async function testHealth() {
+            try {
+                logNetwork('Testing backend health...');
+                const response = await fetch(`${API_BASE}/api/health`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('health-result', 
+                        `✅ Backend is healthy!<br>
+                        Status: ${data.status}<br>
+                        Version: ${data.version}<br>
+                        Uptime: ${Math.floor(data.uptime)}s`, 
+                        'success'
+                    );
+                    logNetwork('Backend health check passed');
+                } else {
+                    showResult('health-result', `❌ Health check failed: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                showResult('health-result', `❌ Health check error: ${error.message}`, 'error');
+                logNetwork(`Health check error: ${error.message}`);
+            }
+        }
+
+        // Test 2: SDK Loading
+        async function testSDKLoading() {
+            try {
+                logNetwork('Loading ADAR SDK...');
+                const script = document.createElement('script');
+                script.src = `${API_BASE}/adar-client.js`;
+                script.onload = function() {
+                    if (typeof ADAR !== 'undefined') {
+                        showResult('sdk-result', '✅ ADAR SDK loaded successfully!', 'success');
+                        logNetwork('ADAR SDK loaded');
+                    } else {
+                        showResult('sdk-result', '❌ ADAR SDK not available after loading', 'error');
+                    }
+                };
+                script.onerror = function() {
+                    showResult('sdk-result', '❌ Failed to load ADAR SDK', 'error');
+                    logNetwork('Failed to load ADAR SDK');
+                };
+                document.head.appendChild(script);
+            } catch (error) {
+                showResult('sdk-result', `❌ SDK loading error: ${error.message}`, 'error');
+            }
+        }
+
+        // Test 3: API Key Authentication
+        async function testAPIKey() {
+            const apiKey = document.getElementById('api-key').value || 'TEST_API_KEY';
+            
+            try {
+                logNetwork(`Testing API key: ${apiKey.substring(0, 10)}...`);
+                
+                const response = await fetch(`${API_BASE}/api/track`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-API-Key': apiKey,
+                        'Origin': 'http://localhost:5000'
+                    },
+                    body: JSON.stringify({
+                        event: 'test_connection',
+                        payload: {
+                            message: 'API key test',
+                            timestamp: Date.now()
+                        },
+                        metadata: {
+                            test: true
+                        }
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('api-result', 
+                        `✅ API key authentication successful!<br>
+                        Message: ${data.message}<br>
+                        Threat Detected: ${data.threatDetected || false}`, 
+                        'success'
+                    );
+                    logNetwork('API key authentication successful');
+                } else {
+                    showResult('api-result', 
+                        `❌ API key authentication failed!<br>
+                        Status: ${response.status}<br>
+                        Error: ${data.error || 'Unknown error'}<br>
+                        Code: ${data.code || 'No code'}`, 
+                        'error'
+                    );
+                    logNetwork(`API key auth failed: ${data.error}`);
+                }
+            } catch (error) {
+                showResult('api-result', `❌ API key test error: ${error.message}`, 'error');
+                logNetwork(`API key test error: ${error.message}`);
+            }
+        }
+
+        // Test 4: Event Tracking with SDK
+        async function testEventTracking() {
+            if (typeof ADAR === 'undefined') {
+                showResult('event-result', '❌ ADAR SDK not loaded. Please test SDK loading first.', 'error');
+                return;
+            }
+
+            try {
+                const apiKey = document.getElementById('api-key').value || 'TEST_API_KEY';
+                
+                // Initialize SDK
+                ADAR.init({
+                    apiKey: apiKey,
+                    endpoint: `${API_BASE}/api/track`,
+                    debug: true
+                });
+
+                logNetwork('ADAR SDK initialized, sending test event...');
+
+                // Send test event
+                ADAR.trackEvent('manual_test', {
+                    message: 'Manual test event',
+                    timestamp: Date.now(),
+                    test: true
+                });
+
+                showResult('event-result', '✅ Test event sent to ADAR SDK! Check network logs and console.', 'success');
+                logNetwork('Test event sent to ADAR SDK');
+
+            } catch (error) {
+                showResult('event-result', `❌ Event tracking error: ${error.message}`, 'error');
+                logNetwork(`Event tracking error: ${error.message}`);
+            }
+        }
+
+        // Monitor network requests
+        const originalFetch = window.fetch;
+        window.fetch = function(...args) {
+            const url = args[0];
+            const options = args[1] || {};
+            
+            if (url.includes('/api/track')) {
+                logNetwork(`📤 Tracking request to: ${url}`);
+                logNetwork(`Headers: X-API-Key=${options.headers?.['X-API-Key']?.substring(0, 10)}...`);
+                
+                // Log response
+                originalFetch.apply(this, args)
+                    .then(response => {
+                        logNetwork(`📥 Response: ${response.status} ${response.statusText}`);
+                        return response;
+                    })
+                    .catch(error => {
+                        logNetwork(`❌ Request failed: ${error.message}`);
+                        throw error;
+                    });
+            }
+            
+            return originalFetch.apply(this, args);
+        };
+
+        // Auto-run health check on load
+        window.onload = function() {
+            testHealth();
+        };
+    </script>
+</body>
+</html>

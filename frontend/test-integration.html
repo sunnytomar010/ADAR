@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAR SDK Integration Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ ADAR SDK Integration Test</h1>
+        <p>This page tests the complete integration between External Website → ADAR SDK → Node.js Backend → Monitor Service</p>
+
+        <div id="status" class="status info">
+            Initializing ADAR SDK...
+        </div>
+
+        <div class="form-group">
+            <label for="apiKey">API Key:</label>
+            <input type="text" id="apiKey" value="test_api_key_12345" placeholder="Enter your API key">
+        </div>
+
+        <div class="form-group">
+            <label for="endpoint">Backend Endpoint:</label>
+            <input type="text" id="endpoint" value="http://localhost:5000/api/track" placeholder="Backend endpoint">
+        </div>
+
+        <div class="form-group">
+            <label for="debugMode">
+                <input type="checkbox" id="debugMode" checked> Enable Debug Mode
+            </label>
+        </div>
+
+        <button onclick="initializeSDK()">🚀 Initialize ADAR</button>
+        <button onclick="testPageLoad()">📄 Test Page Load Event</button>
+        <button onclick="testFetchEvent()">🌐 Test Fetch Event</button>
+        <button onclick="testFormSubmit()">📝 Test Form Submit</button>
+        <button onclick="testSuspiciousInput()">⚠️ Test Suspicious Input</button>
+        <button onclick="clearLogs()">🗑️ Clear Logs</button>
+
+        <h3>📋 Event Logs</h3>
+        <div id="log" class="log"></div>
+
+        <h3>🔧 Integration Status</h3>
+        <div id="integration-status">
+            <div>SDK Status: <span id="sdk-status">Not initialized</span></div>
+            <div>Backend Connection: <span id="backend-status">Not tested</span></div>
+            <div>Events Queued: <span id="events-queued">0</span></div>
+            <div>Events Sent: <span id="events-sent">0</span></div>
+        </div>
+    </div>
+
+    <!-- Load ADAR SDK -->
+    <script src="http://localhost:5000/adar-client.js"></script>
+    
+    <script>
+        let eventsQueued = 0;
+        let eventsSent = 0;
+        let sdkInitialized = false;
+
+        // Override console.log to capture SDK logs
+        const originalConsoleLog = console.log;
+        console.log = function(...args) {
+            if (args[0] && args[0].includes && args[0].includes('[ADAR]')) {
+                addLog(args.join(' '), 'info');
+            }
+            originalConsoleLog.apply(console, args);
+        };
+
+        function addLog(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = `<strong>[${timestamp}]</strong> ${message}`;
+            logEntry.style.color = type === 'error' ? '#dc3545' : type === 'warning' ? '#ffc107' : '#28a745';
+            logDiv.appendChild(logEntry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function updateStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+        }
+
+        function updateCounters() {
+            document.getElementById('events-queued').textContent = eventsQueued;
+            document.getElementById('events-sent').textContent = eventsSent;
+        }
+
+        function initializeSDK() {
+            try {
+                const apiKey = document.getElementById('apiKey').value;
+                const endpoint = document.getElementById('endpoint').value;
+                const debugMode = document.getElementById('debugMode').checked;
+
+                if (!apiKey) {
+                    updateStatus('❌ API Key is required', 'error');
+                    return;
+                }
+
+                if (!endpoint) {
+                    updateStatus('❌ Endpoint is required', 'error');
+                    return;
+                }
+
+                addLog(`Initializing ADAR SDK with endpoint: ${endpoint}`, 'info');
+                
+                // Initialize ADAR SDK
+                ADAR.init({
+                    apiKey: apiKey,
+                    endpoint: endpoint,
+                    debug: debugMode,
+                    batchSize: 3,
+                    batchTimeout: 2000
+                });
+
+                sdkInitialized = true;
+                document.getElementById('sdk-status').textContent = '✅ Initialized';
+                updateStatus('✅ ADAR SDK initialized successfully', 'success');
+                addLog('ADAR SDK initialized successfully', 'success');
+
+                // Test backend connection
+                testBackendConnection();
+
+            } catch (error) {
+                updateStatus(`❌ SDK initialization failed: ${error.message}`, 'error');
+                addLog(`SDK initialization error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testBackendConnection() {
+            try {
+                const endpoint = document.getElementById('endpoint').value;
+                addLog(`Testing backend connection to: ${endpoint}`, 'info');
+                
+                const response = await fetch(endpoint, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('backend-status').textContent = '✅ Connected';
+                    addLog(`Backend connection successful: ${JSON.stringify(data)}`, 'success');
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+            } catch (error) {
+                document.getElementById('backend-status').textContent = '❌ Failed';
+                addLog(`Backend connection failed: ${error.message}`, 'error');
+                updateStatus(`❌ Backend connection failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testPageLoad() {
+            if (!sdkInitialized) {
+                updateStatus('❌ Please initialize SDK first', 'error');
+                return;
+            }
+
+            addLog('Testing page load event...', 'info');
+            ADAR.trackEvent('page_load', {
+                url: window.location.href,
+                title: document.title,
+                timestamp: Date.now()
+            });
+            eventsQueued++;
+            updateCounters();
+        }
+
+        function testFetchEvent() {
+            if (!sdkInitialized) {
+                updateStatus('❌ Please initialize SDK first', 'error');
+                return;
+            }
+
+            addLog('Testing fetch event (this will be tracked)...', 'info');
+            
+            // Make a test fetch request (this should be tracked by SDK)
+            fetch('https://jsonplaceholder.typicode.com/posts/1')
+                .then(response => response.json())
+                .then(data => {
+                    addLog(`Fetch completed: ${JSON.stringify(data).substring(0, 100)}...`, 'success');
+                })
+                .catch(error => {
+                    addLog(`Fetch error: ${error.message}`, 'error');
+                });
+        }
+
+        function testFormSubmit() {
+            if (!sdkInitialized) {
+                updateStatus('❌ Please initialize SDK first', 'error');
+                return;
+            }
+
+            addLog('Creating test form for form submission tracking...', 'info');
+            
+            // Create and submit a test form
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '#';
+            form.innerHTML = `
+                <input type="hidden" name="test_field" value="test_value">
+                <input type="hidden" name="timestamp" value="${Date.now()}">
+            `;
+            
+            document.body.appendChild(form);
+            
+            // This should trigger form submission tracking
+            try {
+                form.submit();
+                addLog('Test form submitted (should be tracked)', 'info');
+            } catch (error) {
+                addLog(`Form submission error: ${error.message}`, 'error');
+            }
+            
+            // Clean up
+            setTimeout(() => document.body.removeChild(form), 1000);
+        }
+
+        function testSuspiciousInput() {
+            if (!sdkInitialized) {
+                updateStatus('❌ Please initialize SDK first', 'error');
+                return;
+            }
+
+            addLog('Testing suspicious input detection...', 'warning');
+            
+            // Create an input field with suspicious content
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.name = 'test_input';
+            input.value = '<script>alert("xss")</script>'; // This should trigger suspicious input detection
+            
+            document.body.appendChild(input);
+            
+            // Trigger input event
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            
+            addLog('Suspicious input entered (should trigger detection)', 'warning');
+            
+            // Clean up
+            setTimeout(() => document.body.removeChild(input), 1000);
+        }
+
+        function clearLogs() {
+            document.getElementById('log').innerHTML = '';
+            addLog('Logs cleared', 'info');
+        }
+
+        // Monitor SDK events
+        if (window.ADAR) {
+            // Override SDK's sendAsync to monitor events
+            const originalSendAsync = ADAR.sendAsync;
+            ADAR.sendAsync = function(payload) {
+                addLog(`📤 Sending batch: ${payload.payload.events.length} events`, 'info');
+                eventsSent += payload.payload.events.length;
+                updateCounters();
+                
+                return originalSendAsync.call(this, payload).catch(error => {
+                    addLog(`❌ Send failed: ${error.message}`, 'error');
+                    throw error;
+                });
+            };
+        }
+
+        // Auto-initialize on page load
+        window.addEventListener('load', function() {
+            addLog('Page loaded, ready to initialize ADAR SDK', 'info');
+            updateStatus('🔄 Ready to initialize ADAR SDK', 'info');
+        });
+    </script>
+</body>
+</html>

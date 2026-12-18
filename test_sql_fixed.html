@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Injection Test - Fixed</title>
+</head>
+<body>
+    <h1>🚨 SQL Injection Test</h1>
+    <button onclick="testSQLInjection()">Start SQL Injection Test</button>
+    <div id="log"></div>
+
+    <!-- Load ADAR SDK -->
+    <script src="http://localhost:5000/adar-client.js"></script>
+    
+    <script>
+        function log(message) {
+            document.getElementById('log').innerHTML += '<div>' + message + '</div>';
+            console.log(message);
+        }
+
+        async function testSQLInjection() {
+            log('🚨 Starting SQL Injection Test...');
+            
+            // 1. Check ADAR SDK
+            if (typeof ADAR === 'undefined') {
+                log('❌ ADAR SDK not loaded');
+                return;
+            }
+            
+            // 2. Initialize with real API key
+            try {
+                ADAR.init({
+                    apiKey: "adar_c17c405492bdb5f6e6afb37202efb500d06babb79d008afb",
+                    endpoint: 'http://localhost:5000/api/track',
+                    debug: true,
+                    batchSize: 1,
+                    batchTimeout: 1000
+                });
+                log('✅ ADAR SDK initialized');
+            } catch (error) {
+                log('❌ SDK init failed: ' + error.message);
+                return;
+            }
+            
+            // 3. Wait for initialization
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // 4. Send SQL injection directly
+            try {
+                ADAR.trackEvent('form_submit', {
+                    username: "admin'; DROP TABLE users; --",
+                    password: "password123",
+                    action: '/login'
+                });
+                log('✅ SQL injection event sent');
+            } catch (error) {
+                log('❌ Failed to send event: ' + error.message);
+            }
+            
+            // 5. Test more SQL injection patterns
+            const sqlTests = [
+                "admin' OR '1'='1",
+                "'; SELECT * FROM users; --",
+                "admin' UNION SELECT password FROM users --",
+                "'; exec xp_cmdshell('dir'); --"
+            ];
+            
+            for (let i = 0; i < sqlTests.length; i++) {
+                setTimeout(() => {
+                    ADAR.trackEvent('input_change', {
+                        field: 'username',
+                        value: sqlTests[i]
+                    });
+                    log(`✅ SQL test ${i+1} sent: ${sqlTests[i]}`);
+                }, (i + 1) * 2000);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+{
+  "manifestId": "b1358c6f-a07d-4f8b-b7b3-c9d44563eb22",
+  "projectId": "69fa3deb0d1161bc9e75ad03",
+  "userId": "69e8b9c1fb5fcaf6478dd449",
+  "backupId": "4bd66b7cdf4c2dcf",
+  "createdAt": "2026-05-05T19:18:01.037Z",
+  "timestamp": 1778008681037,
+  "files": [
+    {
+      "path": "README.md",
+      "hash": "dc576d2430d9d991f075d5a35fc2198b15f72ef5ca2e4695161e7b0cd62b163f",
+      "size": 856,
+      "modifiedTime": "2025-07-30T14:12:22.580Z"
+    },
+    {
+      "path": "eslint.config.js",
+      "hash": "fa3cc12579fb0ef678a3153b31ec396d81ef2fec284a1a5ecb779c0ff336cfe0",
+      "size": 739,
+      "modifiedTime": "2025-08-04T08:51:22.000Z"
+    },
+    {
+      "path": "index.html",
+      "hash": "4f044c5374bc1e5849648b94bfa3f12275947adc9296697ef90f4893e2ff9e34",
+      "size": 993,
+      "modifiedTime": "2026-04-12T18:28:17.486Z"
+    },
+    {
+      "path": "package-lock.json",
+      "hash": "7df330b5c4402ae1ef84395ce1c59632f010f9b74930dbc56ddfa71afad6a5df",
+      "size": 157129,
+      "modifiedTime": "2025-08-12T09:25:05.881Z"
+    },
+    {
+      "path": "package.json",
+      "hash": "a87fdfed670a1216991dd43215f13d55cad22d89311a3d17bd4eb717b35df666",
+      "size": 913,
+      "modifiedTime": "2025-08-12T09:25:05.882Z"
+    },
+    {
+      "path": "postcss.config.js",
+      "hash": "e32657baf631d7c5f4dc67b4b2ee0ec8e7d5b3c41860e09cddce7c0377cd80bc",
+      "size": 81,
+      "modifiedTime": "2025-08-04T08:51:22.000Z"
+    },
+    {
+      "path": "src/App.jsx",
+      "hash": "6629a5c1237e9e2ea14e0a1252a65a8e5285116bd8fe5613ae11a8118844ac0f",
+      "size": 1270,
+      "modifiedTime": "2025-08-12T09:45:15.379Z"
+    },
+    {
+      "path": "src/Components/Footer.jsx",
+      "hash": "895842f765d2b312698c27ed95b456dc526d623da9d3bc5b67ba8de6262ce23c",
+      "size": 4876,
+      "modifiedTime": "2025-08-12T09:25:05.884Z"
+    },
+    {
+      "path": "src/Components/Navbar.jsx",
+      "hash": "380f1df4b8b8180d0c3a7a478bc2bd14dcd685cb305b391e4b0fb5dc82131176",
+      "size": 3990,
+      "modifiedTime": "2025-08-04T08:51:22.000Z"
+    },
+    {
+      "path": "src/Pages/About.jsx",
+      "hash": "feff122d366df49ace20aa4e652f6fcc31e516acb88c85979697f7d37d0d4d01",
+      "size": 11204,
+      "modifiedTime": "2025-08-12T09:45:15.382Z"
+    },
+    {
+      "path": "src/Pages/Contact.jsx",
+      "hash": "5b3dabd2d31f1d275ef5b119c9546477b73b52ba38357fcfb8a41d58f1bcc464",
+      "size": 15406,
+      "modifiedTime": "2025-08-12T09:25:05.885Z"
+    },
+    {
+      "path": "src/Pages/Home.jsx",
+      "hash": "53e7f26592f488485e80b2717a6bad9c704b94835989f4745d8993f4fbea7cee",
+      "size": 7338,
+      "modifiedTime": "2025-08-12T09:45:33.227Z"
+    },
+    {
+      "path": "src/Pages/Projects.jsx",
+      "hash": "c3a2b57d908ff445778603a3f04f6b32d124ced1a3447ccc8686129d6d225769",
+      "size": 12464,
+      "modifiedTime": "2025-08-12T09:45:15.384Z"
+    },
+    {
+      "path": "src/Pages/Services.jsx",
+      "hash": "ca60ad10eec5e105879fe281f78f08ec0f08947ca5d84059eac2ffb6df7d9c8f",
+      "size": 8704,
+      "modifiedTime": "2025-08-12T09:25:05.887Z"
+    },
+    {
+      "path": "src/assets/Logo1.svg",
+      "hash": "de78ee3af5b9e8a0e73c7c46551020c9d9ad2fa0a38216f79c59ed36755c1da9",
+      "size": 148485,
+      "modifiedTime": "2025-08-12T09:45:15.386Z"
+    },
+    {
+      "path": "src/assets/Logo1_Images/Logo1_ImgID1.png",
+      "hash": "5c67dd34696333f6f316b7a02234a448b46a3061cca1caf26db4b7ad8cf2f275",
+      "size": 107825,
+      "modifiedTime": "2025-08-12T09:45:15.389Z"
+    },
+    {
+      "path": "src/assets/Logo2.gif",
+      "hash": "e77d76f22d7ef7c4802c329bcc3a2f2c6bd86b543e2feab45e1395df79326e4d",
+      "size": 21170,
+      "modifiedTime": "2025-08-12T09:45:15.390Z"
+    },
+    {
+      "path": "src/assets/Logo2.svg",
+      "hash": "5c18185b71da8a04aa08d70549be81c6cec22c47ca2823a26cfac3426493f1b0",
+      "size": 148480,
+      "modifiedTime": "2025-08-12T09:45:15.392Z"
+    },
+    {
+      "path": "src/assets/Muskan-logo.png",
+      "hash": "05c3ad9a51d0a38cb037cc41ffe295a9821270511fd0dc0d7f7568589d2ce314",
+      "size": 105543,
+      "modifiedTime": "2025-08-12T09:45:15.395Z"
+    },
+    {
+      "path": "src/assets/VID-20250804-WA0001.mp4",
+      "hash": "ddfa49d29addeae5c7f3a2be78fed14a3a77ef41d0d1f24ff4702e2da91ba5bc",
+      "size": 316284,
+      "modifiedTime": "2025-08-12T09:45:15.405Z"
+    },
+    {
+      "path": "src/assets/VID-20250804-WA0002.mp4",
+      "hash": "f2a472dcaa77aa963d4b4ca68238ab888db6f72e39452eed8cee3df32487fdac",
+      "size": 1546885,
+      "modifiedTime": "2025-08-12T09:45:15.439Z"
+    },
+    {
+      "path": "src/assets/VID-20250804-WA0003.mp4",
+      "hash": "eebe2e6f84e309017d61fdc22002d5a38f00f6f793831279e80985140e93d017",
+      "size": 18530268,
+      "modifiedTime": "2025-08-12T09:45:15.659Z"
+    },
+    {
+      "path": "src/assets/VID-20250804-WA0004.mp4",
+      "hash": "a7e64b69e6fe3405c9b298e63938bbdba79c7dea03b44ea20280d315a8082ae8",
+      "size": 26509595,
+      "modifiedTime": "2025-08-12T09:45:16.067Z"
+    },
+    {
+      "path": "src/assets/image1.jpg",
+      "hash": "b55ac9b11fd5fd1803b819bfcbc54aac6b37493a9140b023642ff9a53f6e6126",
+      "size": 244849,
+      "modifiedTime": "2025-08-12T09:45:16.074Z"
+    },
+    {
+      "path": "src/assets/image10.jpg",
+      "hash": "497c78e779d208a40e8add57a43ef151d44b55a7e711d285e3794ae90ef0fb42",
+      "size": 191259,
+      "modifiedTime": "2025-08-12T09:45:16.077Z"
+    },
+    {
+      "path": "src/assets/image11.jpg",
+      "hash": "08c51aa3784f393e798e2e4fbab5da221ccff8195ca1be4a4b0e5af0327e7f1b",
+      "size": 234898,
+      "modifiedTime": "2025-08-12T09:45:16.082Z"
+    },
+    {
+      "path": "src/assets/image2.jpg",
+      "hash": "37c51ff81b4d3633becc47fdb2949eac69db13de43538a4fae9cbf9beabe31df",
+      "size": 259613,
+      "modifiedTime": "2025-08-12T09:45:16.087Z"
+    },
+    {
+      "path": "src/assets/image3.jpg",
+      "hash": "b80bdcade4b937f7f53f306465ce74f5b14bfd0589fcd32cdcf32aac13a74f0c",
+      "size": 217001,
+      "modifiedTime": "2025-08-12T09:45:16.092Z"
+    },
+    {
+      "path": "src/assets/image4.jpg",
+      "hash": "9d6e682da63d6ff005be480e311b987da934e32fe929c625b1b31afcc1f56960",
+      "size": 240700,
+      "modifiedTime": "2025-08-12T09:45:16.096Z"
+    },
+    {
+      "path": "src/assets/image5.jpg",
+      "hash": "eeab1d4e762f95e30e061779189f4563bfca331106a266c015a656723e01d2d6",
+      "size": 208699,
+      "modifiedTime": "2025-08-12T09:45:16.099Z"
+    },
+    {
+      "path": "src/assets/image6.jpg",
+      "hash": "2f72b2cd09c94321c5a05f558ba27ff40f8c90f58168f4478259bcb1ecd42e81",
+      "size": 157341,
+      "modifiedTime": "2025-08-12T09:45:16.103Z"
+    },
+    {
+      "path": "src/assets/image7.jpg",
+      "hash": "f03ba543d8f1a4dbdf241501a88ec5804ae7c6a1e33ad620fda2b1fb4a8eca13",
+      "size": 194204,
+      "modifiedTime": "2025-08-12T09:45:16.107Z"
+    },
+    {
+      "path": "src/assets/image8.jpg",
+      "hash": "a1d1fb943ef7e7422aba94d54305430239dbbb1626e4254c659b64f0de43a951",
+      "size": 153795,
+      "modifiedTime": "2025-08-12T09:45:16.110Z"
+    },
+    {
+      "path": "src/assets/image9.jpg",
+      "hash": "efd9e787196eda3e4256f1b9faf7cbb9e062398dba71969775afe0c824e2321e",
+      "size": 201535,
+      "modifiedTime": "2025-08-12T09:45:16.115Z"
+    },
+    {
+      "path": "src/assets/independence-day-video-status-1755157083.webp",
+      "hash": "63dda4b5c032e6c52d2c57d20b01d6798186629a28b3087e38f3a60045c98be7",
+      "size": 93800,
+      "modifiedTime": "2025-08-14T19:48:08.367Z"
+    },
+    {
+      "path": "src/assets/logo.svg",
+      "hash": "52661d40503ef031dd196427524a17ec28ebdbfb6dc1361f6ea44d53b46d24d3",
+      "size": 148493,
+      "modifiedTime": "2025-08-12T09:45:16.117Z"
+    },
+    {
+      "path": "src/assets/video1.mp4",
+      "hash": "ede0e94acbc3f4ebaa1288d01c6364edd67ad7a6f57c846856954dbae9be9998",
+      "size": 754931,
+      "modifiedTime": "2025-08-12T09:45:16.126Z"
+    },
+    {
+      "path": "src/index.css",
+      "hash": "cc1a7ad0d019ddb1d32d0ecb588ba0ac26ce41d8625dd6c366348b25f83a28ec",
+      "size": 59,
+      "modifiedTime": "2025-08-04T08:51:22.000Z"
+    },
+    {
+      "path": "src/main.jsx",
+      "hash": "27a14b03aca936a356710acea86358a01ee5cd6592e2b05d03797f66c9c12aa8",
+      "size": 232,
+      "modifiedTime": "2025-08-04T08:51:22.000Z"
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "hash": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "size": 38,
+      "modifiedTime": "2025-08-04T08:51:22.000Z"
+    },
+    {
+      "path": "tailwind.config.js",
+      "hash": "e0d07c1be7d00f29f38f53f56510de742c7e769f1b3f0109894f1d454afb1537",
+      "size": 1394,
+      "modifiedTime": "2025-08-04T08:51:22.000Z"
+    },
+    {
+      "path": "tsconfig.app.json",
+      "hash": "5dea726e0460f4b1c4c8cd0dab11544af8ae8f89445d8618f0d643762e2c5a0a",
+      "size": 552,
+      "modifiedTime": "2025-08-04T08:51:22.000Z"
+    },
+    {
+      "path": "tsconfig.json",
+      "hash": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "size": 119,
+      "modifiedTime": "2025-08-04T08:51:22.000Z"
+    },
+    {
+      "path": "vite.config.js",
+      "hash": "4d36db3522a7b2dd10e0936e1004373c7ee65f10f7cd7920cd76410459c15a45",
+      "size": 161,
+      "modifiedTime": "2025-07-30T14:12:22.512Z"
+    },
+    {
+      "path": "vite.config.ts",
+      "hash": "68cf8ef4b31477755311ef5972407212525927d4343004d13f12d3fe3bc52030",
+      "size": 220,
+      "modifiedTime": "2025-08-04T08:51:22.000Z"
+    }
+  ],
+  "backup": {
+    "path": "D:\\WorkSpace\\ADAR\\backup-agent\\backups\\69fa3deb0d1161bc9e75ad03\\4bd66b7cdf4c2dcf.zip",
+    "size": 193707841,
+    "sizeMB": 184.73,
+    "compressionRatio": -280,
+    "totalFiles": 45
+  },
+  "version": "1.0.0",
+  "agentVersion": "1.0.0",
+  "stats": {
+    "totalFiles": 45,
+    "totalSize": 50964391,
+    "totalSizeMB": 48.6
+  }
+}

@@ -1,0 +1,32 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+
+# Logs
+*.log
+
+# Backup and sensitive config files
+*.env
+*.env.*
+!*.env.example
+Monitor/test.env.backup
+scripts/config/backup_config.env
+
+# Generated backups and binaries
+Backend/temp/
+Backend/downloads/*.exe
+backup-agent/*.exe
+*.zip
